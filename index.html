@@ -1556,6 +1556,8 @@ function showEnding(key){
   let body = e.text;
   recordEnding(key);
   if(e.trueEnd){
+    // 逮捕後の実際の流れ（送致48時間以内 → 勾留請求24時間以内 → 勾留は延長を含め最大20日 → 起訴）
+    body += '\n\n―― 手続き ――\n\nアキラは、裁判官の発付した逮捕状により通常逮捕された。四十八時間以内に身柄は横浜地方検察庁へ送られ、検察官の請求を受けた裁判官が勾留を決めた。延長された勾留の期限を前に、検察官は殺人の罪で起訴した。裁判は、裁判員裁判で開かれる。';
     const extra = [];
     if(state.flags.has('clue_hotel_camera')) extra.push('ホテルの防犯カメラに残っていた黒いコートの男。顔は映っていなくとも、その歩き方は、毎日隣で見てきた相棒のものだった。');
     if(state.flags.has('clue_domoto_verified')) extra.push('堂本の無実は、ホテルの記録が証明した。疑いの輪が絞られていく中で、残ったのは、いちばん近くにいた男だけだった。');
