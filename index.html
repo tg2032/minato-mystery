@@ -944,6 +944,8 @@ function giveClue(s,id){
 function giveItem(s,name){
   if(!s.items.has(name)){
     s.items.add(name);
+    if(!s.itemMeta) s.itemMeta = {};
+    s.itemMeta[name] = {day:s.day, clock:s.clock, loc:s.location};
     pendingLog.push('△ 『'+name+'』を手に入れた。');
   }
 }
@@ -991,7 +993,7 @@ function saveGame(){
     localStorage.setItem(SAVE_KEY, JSON.stringify({
       day:state.day, clock:state.clock, location:state.location,
       flags:[...state.flags], items:[...state.items],
-      clueOrder:state.clueOrder, clueMeta:state.clueMeta||{}, travelCount:state.travelCount,
+      clueOrder:state.clueOrder, clueMeta:state.clueMeta||{}, itemMeta:state.itemMeta||{}, travelCount:state.travelCount,
       accuseFails:state.accuseFails
     }));
   }catch(e){}
@@ -1004,7 +1006,7 @@ function loadGame(){
     return {
       day:Number(d.day)||1, clock:(typeof d.clock==='number' && d.clock>=0 && d.clock<1440) ? d.clock : CLOCK.fallback, location:LOCATIONS[d.location] ? d.location : 'police',
       flags:new Set(Array.isArray(d.flags) ? d.flags : []), items:new Set(Array.isArray(d.items) ? d.items : []),
-      clueOrder:(Array.isArray(d.clueOrder) ? d.clueOrder : []).filter(c=> CLUES[c]), clueMeta:(d.clueMeta && typeof d.clueMeta==='object') ? d.clueMeta : {}, travelCount:d.travelCount||0,
+      clueOrder:(Array.isArray(d.clueOrder) ? d.clueOrder : []).filter(c=> CLUES[c]), clueMeta:(d.clueMeta && typeof d.clueMeta==='object') ? d.clueMeta : {}, travelCount:d.travelCount||0, itemMeta:(d.itemMeta && typeof d.itemMeta==='object') ? d.itemMeta : {},
       accuseFails:d.accuseFails||0
     };
   }catch(e){ return null; }
@@ -1423,10 +1425,11 @@ function renderTargetPanel(){
         'フェリー乗船券':'事件当夜の最終便のもの。何者かが乗船した証拠。',
         '未開封の封書':'梶原が小松に預けていた手紙。宛名の女性は、もうこの世にいないかもしれない。'
       };
-      [...state.items].forEach(item=>{
+      [...state.items].forEach((item,i)=>{
         const card = document.createElement('div');
         card.className = 'note-card';
-        card.innerHTML = '<div class="t">『'+item+'』</div><div class="d">'+(ITEM_DESC[item]||'')+'</div>';
+        card.innerHTML = '<div class="t">『'+item+'』</div><div class="d">'+(ITEM_DESC[item]||'')+'</div>'
+          + '<div class="d" style="opacity:.65;font-size:.85em">領置番号 第'+(i+1)+'号'+itemWhen(item)+'</div>';
         targetPanel.appendChild(card);
       });
     }
@@ -1478,6 +1481,12 @@ function renderTargetPanel(){
     addBackBtn('← やめる', ()=>{ ui.mode='accuse-list'; renderAll(); });
     return;
   }
+}
+
+// 持ち物をいつ・どこで預かったか（記録のない古いセーブは番号だけ）
+function itemWhen(item){
+  const m = state.itemMeta && state.itemMeta[item];
+  return (m && LOCATIONS[m.loc]) ? ' ／ '+m.day+'日目 '+fmtClock(m.clock)+' '+LOCATIONS[m.loc].name+'で領置' : '';
 }
 
 // 指名前に見せる請求書の下書き。手帳の資料を並べるだけで、十分かどうかは示さない
