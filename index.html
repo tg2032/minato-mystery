@@ -657,7 +657,7 @@ const NPCS = {
 
 const LOCATIONS = {
   police:{
-    name:'みなとみらい警察署', bg:'police', npcs:['chief'],
+    name:'みなとみらい警察署', bg:'police', npcs:['chief'], via:'報告をまとめるため、署へ引き返した。',
     first:'見慣れた自分たちの署。今朝、無線が入った。「梶原商会の事務所で、社長が死んでいる」と。',
     repeat:'署に戻ってきた。書類の山はいつも通りだ。',
     examine:[
@@ -678,7 +678,7 @@ const LOCATIONS = {
     ]
   },
   office:{
-    name:'梶原商会 事務所', bg:'office', npcs:['tanaka','domoto'],
+    name:'梶原商会 事務所', bg:'office', npcs:['tanaka','domoto'], via:'覆面車で梶原商会へ向かった。建物の前には、まだ制服の巡査が立っている。',
     first:'事件現場である事務所。まだ規制線が張られている。豪華な社長室には、重い空気が漂っていた。',
     repeat:'梶原商会の事務所。社長の椅子は、まだ空いたままだ。',
     examine:[
@@ -706,7 +706,7 @@ const LOCATIONS = {
     ]
   },
   pier:{
-    name:'波止場', bg:'pier', npcs:['funakoshi'],
+    name:'波止場', bg:'pier', npcs:['funakoshi'], via:'倉庫街の端で車を降り、波止場まで歩いた。',
     first:'潮の匂いが強い波止場。夜になると人通りも絶える、寂しい場所だ。',
     repeat:'波止場。今日も船がゆっくりと揺れている。',
     examine:[
@@ -723,7 +723,7 @@ const LOCATIONS = {
     ]
   },
   apartment:{
-    name:'美和のマンション', bg:'apartment', npcs:['miwa'],
+    name:'美和のマンション', bg:'apartment', npcs:['miwa'], via:'覆面車で坂道を上り、高台のマンションへ向かった。',
     first:'高台に建つ瀟洒なマンション。梶原が援助していたという部屋だ。',
     repeat:'美和のマンション。部屋の中は、いつも静かだ。',
     examine:[
@@ -738,7 +738,7 @@ const LOCATIONS = {
     ]
   },
   brotherhouse:{
-    name:'次郎の家', bg:'brotherhouse', npcs:['jiro'],
+    name:'次郎の家', bg:'brotherhouse', npcs:['jiro'], via:'覆面車がやっと通れる細い路地を抜け、次郎の家へ向かった。',
     first:'古びた木造の一軒家。兄とは対照的な、質素な暮らしぶりが伺える。',
     repeat:'次郎の家。玄関の呼び鈴は、少し調子が悪いようだ。',
     examine:[
@@ -825,7 +825,7 @@ const LOCATIONS = {
     ]
   },
   bar:{
-    name:'スナック「かもめ」', bg:'bar', npcs:['mama'], openFrom:hm(19),
+    name:'スナック「かもめ」', bg:'bar', npcs:['mama'], via:'赤レンガ倉庫の近くで車を停め、小さな看板の灯りを探して歩いた。', openFrom:hm(19),
     first:'みなとみらいの片隅、赤レンガ倉庫にほど近い小さなスナック。カウンターだけの、昔ながらの店だ。',
     repeat:'スナック「かもめ」。今日もママが、カウンターを磨いている。',
     examine:[
