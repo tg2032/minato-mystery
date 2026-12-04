@@ -948,6 +948,29 @@ function giveItem(s,name){
   }
 }
 
+// 2回目以降に話しかけたときの、時間帯ごとのひと言（昼は無し）
+const GREETINGS = {
+  chief:     {am:'「朝一番で報告を聞かせてくれ。」', night:'「まだ残っていたのか。無理はするなよ。」'},
+  tanaka:    {am:'「おはようございます。……ゆうべは、あまり眠れませんでした。」', night:'「そろそろ帰ろうと思っていたところです。手短にお願いできますか。」'},
+  domoto:    {am:'「朝からかね。こちらも取引先への説明で忙しいんだ。」', night:'「こんな時間まで押しかけるとは、警察も熱心なことだ。」'},
+  yamagishi: {am:'「おはようございます。チェックアウトが重なりますので、あちらでお願いいたします。」', night:'「こんばんは。夜勤の時間ですので、少しでしたらお付き合いできます。」'},
+  komatsu:   {night:'「冷えてきたね。年寄りの夜は長いから、ゆっくりしていきなさい。」'},
+  funakoshi: {am:'「おう、早いな。こっちはひと仕事終えたところだ。」', night:'「暗くなったな。足元に気をつけな。」'},
+  miwa:      {am:'「おはようございます。……朝が来るのが、少し怖くて。」', night:'「こんな夜に……。どうぞ、お入りください。」'},
+  jiro:      {am:'「朝っぱらから何の用だ。」', night:'「もう寝るところなんだがな。」'},
+  mama:      {night:'「おや、また来たのかい。座っていきなよ。」'},
+  kimura:    {night:'「こんばんは。今夜も冷えますね。」'},
+  ryu:       {night:'「やあ、また会ったね。夕飯はちゃんと食べたかい？」'},
+  shiina:    {night:'「ああ、刑事さん。ちょうどシャッターを切り終えたところです。」'}
+};
+function greetOnReturn(id){
+  const period = state.clock < hm(12) ? 'am' : state.clock >= CLOCK.dark ? 'night' : null;
+  const line = period && GREETINGS[id] && GREETINGS[id][period];
+  const key = 'greet_'+id+'_'+state.day+'_'+period;
+  if(!line || state.flags.has(key)) return;
+  state.flags.add(key);
+  logLine(npcDisplayName(id)+line, 'narration');
+}
 const MEET_LINES = {
   shiina:'椎名はファインダーから目を離し、丸眼鏡を指で押し上げて、軽く頭を下げた。',
   chief:'署長の神崎は腕を組み、まっすぐな視線をこちらに向けた。',
@@ -1329,6 +1352,7 @@ function renderTargetPanel(){
         logLine('◆ '+npcDisplayName(id)+'に話しかけた。', 'action');
         const mk = 'met_'+id;
         if(MEET_LINES[id] && !state.flags.has(mk)){ state.flags.add(mk); logLine(MEET_LINES[id], 'narration'); }
+        else greetOnReturn(id);
         renderAll();
       });
     });
