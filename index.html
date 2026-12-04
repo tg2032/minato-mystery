@@ -952,6 +952,21 @@ function giveItem(s,name){
   }
 }
 
+// 同じ質問に同じ答えを返すときの前置き
+const AGAIN = {
+  chief:'「それは、さっき話した通りだ。」', akira:'「また同じ話か？　まあいいが。」', tanaka:'「あの……先ほどもお答えしましたが。」',
+  domoto:'「何度言わせるのかね。」', yamagishi:'「繰り返しになりますが。」', komatsu:'「さっきも言ったがね。」',
+  funakoshi:'「だから、さっき言ったろう。」', miwa:'「……同じことしか、申し上げられません。」', jiro:'「しつこいな。」',
+  mama:'「あら、もう一度聞きたいの？」', kimura:'「先ほどの話でよろしければ。」', ryu:'「さっきと同じ話になるよ。」', shiina:'「さっきの話ですか。」'
+};
+function repeatLead(id, label, text){
+  const key = 'said:'+id+':'+label+':'+text;
+  if(!state.flags.has(key)){ state.flags.add(key); return ''; }
+  // 答え自体が言い直しの形なら、重ねない
+  if(!text.startsWith('「') || /さっき|先ほど|もう/.test(text)) return '';
+  return AGAIN[id] || '';
+}
+
 // 2回目以降に話しかけたときの、時間帯ごとのひと言（昼は無し）
 const GREETINGS = {
   chief:     {am:'「朝一番で報告を聞かせてくれ。」', night:'「まだ残っていたのか。無理はするなよ。」'},
@@ -1373,6 +1388,8 @@ function renderTargetPanel(){
         const text = topic.run(state);
         tick(8);
         logLine(npc.name, 'speaker');
+        const again = repeatLead(ui.npc, topic.label, text);
+        if(again) logLine(again, 'dialogue');
         logLine(text, 'dialogue');
         flushPending();
         renderAll();
