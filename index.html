@@ -1380,7 +1380,7 @@ function renderTargetPanel(){
         ui.npc = id; ui.mode = 'talk-topic';
         logLine('◆ '+npcDisplayName(id)+'に話しかけた。', 'action');
         const mk = 'met_'+id;
-        if(MEET_LINES[id] && !state.flags.has(mk)){ state.flags.add(mk); logLine(MEET_LINES[id], 'narration'); }
+        if(MEET_LINES[id] && !state.flags.has(mk)){ state.flags.add(mk); if(id!=='chief') logLine('警察手帳を開いて身分証を示し、「みなとみらい署の者です」と名乗った。', 'narration'); logLine(MEET_LINES[id], 'narration'); }
         else greetOnReturn(id);
         renderAll();
       });
