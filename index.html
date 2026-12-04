@@ -280,7 +280,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
    ========================================================= */
 
 const CLUES = {
-  clue_autopsy:{title:'検死報告書', text:'死亡推定時刻は前夜21時〜22時の間。胸の刺創は一か所、防御創なし。凶器は鋭利な刃物と推定される。'},
+  clue_autopsy:{title:'検死報告書', text:'死亡推定時刻は事件当夜の21時〜22時の間。胸の刺創は一か所、防御創なし。凶器は鋭利な刃物と推定される。'},
   clue_weapon:{title:'凶器の手がかり', text:'被害者のデスクから、愛用のレターオペナーが消えている。'},
   clue_safe:{title:'金庫の中身', text:'事務所の金庫から、裏帳簿が発見された。'},
   clue_ledger:{title:'裏帳簿', text:'堂本専務による長年の使い込みが記録されていた。'},
@@ -665,9 +665,9 @@ const LOCATIONS = {
       {id:'autopsy', label:'検死報告書', run:(s)=>{
         if(!s.flags.has('clue_autopsy')){
           giveClue(s,'clue_autopsy');
-          return '被害者・梶原長一の検死報告書（速報）。死亡推定時刻は前夜21時から22時の間。致命傷は胸への一撃で、鋭利な刃物によるものと見られる。手や腕に、身を守ろうとした傷（防御創）はない。\n\n欄外に鑑識の走り書き。「詳細は司法解剖の結果を待つこと」。';
+          return '被害者・梶原長一の検死報告書（速報）。死亡推定時刻は事件当夜の21時から22時の間。致命傷は胸への一撃で、鋭利な刃物によるものと見られる。手や腕に、身を守ろうとした傷（防御創）はない。\n\n欄外に鑑識の走り書き。「詳細は司法解剖の結果を待つこと」。';
         }
-        return 'すでに目を通した検死報告書だ。死亡推定時刻は前夜21時から22時。';
+        return 'すでに目を通した検死報告書だ。死亡推定時刻は事件当夜の21時から22時。';
       }},
       {id:'autopsyfull', label:'司法解剖の結果', visible:(s)=> s.day>=2 && s.flags.has('clue_autopsy'), run:()=> '大学の法医学教室から、司法解剖の結果が届いていた。死因は、胸の刺創による失血死。死亡推定時刻は速報と同じで、事件当夜の21時から22時の間。体に争った痕は認められない。\n\n凶器の形状は、傷口の鑑定がまだ続いているため、記載がない。'},
       {id:'akiradesk', label:'アキラの机', run:(s)=>{
@@ -773,11 +773,11 @@ const LOCATIONS = {
   },
   warehouse:{
     name:'赤レンガ倉庫', bg:'warehouse', npcs:['komatsu'], openFrom:hm(17), via:'日本大通りから、赤レンガパークへ歩いた。',
-    first:'夕暮れの赤レンガ倉庫。観光客の去った広場に、古い詰所の灯りだけがともっている。',
+    first:'人影の少なくなった赤レンガ倉庫。観光客の去った広場に、古い詰所の灯りだけがともっている。',
     repeat:'赤レンガ倉庫。潮風に混じって、古いレンガの匂いがする。',
     examine:[
       {id:'guardpost', label:'古い詰所', run:()=> '小さな詰所の窓越しに、使い込まれた机と巡回表が見える。誰かが長くここに座っていたようだ。'},
-      {id:'wall', label:'レンガの壁', run:()=> '百年以上前に積まれたレンガが、夕日に赤く染まっている。この街は、多くのものを見てきたのだろう。'}
+      {id:'wall', label:'レンガの壁', run:(s)=> '百年以上前に積まれたレンガが、'+(s.clock>=CLOCK.dark ? '灯りに照らされて赤く浮かび上がっている' : '夕日に赤く染まっている')+'。この街は、多くのものを見てきたのだろう。'}
     ]
   },
   park:{
@@ -1099,7 +1099,13 @@ const logQueue = [];
 let logBusy = false;
 let skipTyping = null;
 
+// 2日目以降は、事件の夜を「昨夜」と呼ばない
+function dated(text){
+  if(!state || state.day<2) return text;
+  return String(text).replace(/昨夜最終便/g,'事件の夜の最終便').replace(/昨夜/g,'事件の夜').replace(/今朝、出社/g,'あの朝、出社');
+}
 function logLine(text, cls){
+  text = dated(text);
   logQueue.push({text, cls: cls||'narration'});
   if(!logBusy) pumpLog();
 }
@@ -1309,7 +1315,7 @@ function renderHeader(){
 function clearTargetPanel(){ targetPanel.innerHTML=''; }
 function addBtn(label, cls, onClick){
   const b = document.createElement('button');
-  b.textContent = label;
+  b.textContent = dated(label);
   if(cls) b.className = cls;
   b.addEventListener('click', onClick);
   targetPanel.appendChild(b);
