@@ -280,7 +280,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
    ========================================================= */
 
 const CLUES = {
-  clue_autopsy:{title:'検死報告書', text:'死亡推定時刻は前夜21時〜22時の間。凶器は鋭利な刃物と推定される。'},
+  clue_autopsy:{title:'検死報告書', text:'死亡推定時刻は前夜21時〜22時の間。胸の刺創は一か所、防御創なし。凶器は鋭利な刃物と推定される。'},
   clue_weapon:{title:'凶器の手がかり', text:'被害者のデスクから、愛用のレターオペナーが消えている。'},
   clue_safe:{title:'金庫の中身', text:'事務所の金庫から、裏帳簿が発見された。'},
   clue_ledger:{title:'裏帳簿', text:'堂本専務による長年の使い込みが記録されていた。'},
@@ -665,7 +665,7 @@ const LOCATIONS = {
       {id:'autopsy', label:'検死報告書', run:(s)=>{
         if(!s.flags.has('clue_autopsy')){
           giveClue(s,'clue_autopsy');
-          return '被害者・梶原長一の検死報告書。死亡推定時刻は前夜21時から22時の間。致命傷は、鋭利な刃物による一撃と見られる。';
+          return '被害者・梶原長一の検死報告書（速報）。死亡推定時刻は前夜21時から22時の間。致命傷は胸への一撃で、鋭利な刃物によるものと見られる。手や腕に、身を守ろうとした傷（防御創）はない。\n\n欄外に鑑識の走り書き。「詳細は司法解剖の結果を待つこと」。';
         }
         return 'すでに目を通した検死報告書だ。死亡推定時刻は前夜21時から22時。';
       }},
