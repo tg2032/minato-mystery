@@ -948,7 +948,7 @@ function giveItem(s,name){
     s.items.add(name);
     if(!s.itemMeta) s.itemMeta = {};
     s.itemMeta[name] = {day:s.day, clock:s.clock, loc:s.location};
-    pendingLog.push('△ 『'+name+'』を手に入れた。');
+    pendingLog.push('△ 白手袋をはめて『'+name+'』を証拠品袋に収めた。（領置番号 第'+s.items.size+'号）');
   }
 }
 
